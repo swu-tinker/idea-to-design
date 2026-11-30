@@ -62,6 +62,12 @@ test('an early file with a skipped stage', () => {
   expect(isWaiting('pick a direction')).toBe(true)
 })
 
+test('a remix stage parses between Your pick and Figma', () => {
+  const p = parsePipeline('Stages: ✓ Setup · ✓ Your pick · ● Remix 2 · ○ Figma\nRemix: [canvas](https://example.com/canvas/remix) ● Remix 2\n')
+  expect(p.stages[2]).toEqual({ mark: '●', label: 'Remix', extra: '2' })
+  expect(p.blocks.length).toBe(1)
+})
+
 test('the panel draws the live file on every surface', async ($, on) => {
   on('state.get', () => seed(LIVE))
   for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {

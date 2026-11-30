@@ -123,6 +123,20 @@ The captain says "Your job is the stitch." Every segment is done.
 5. Run the add-screen script on each full-flow screen, with `--page` and `--page-name "Full flow"`. Publish one screen at a time, as usual.
 6. Write `<run folder>/buildout/stitch.md`: what you changed, by screen, and anything you left for crit.
 
+## The remix job
+
+The captain says "Your job is the remix." You combine pieces of directions that already exist. You don't design a new direction.
+
+- Read `<run folder>/remix/remix-plan.md`. Change only what it names.
+- Read source screens from the live canvas (`Artifact` `read` with the file's `path`), not local copies. The prompter may have edited them.
+- Copy host screens as they are. This replaces "Starting from the baseline." Skip "Your change budget": a remix has none.
+- **Borrowed clippings:** for "exact look," copy the clipping. For "just the idea," keep what it says and does, and restyle it to fit the host.
+- If the plan adds a part the host doesn't have, like a drawer, use the design system's real version. Look it up in the repo.
+- Copy images from the source canvas with `from_url` and `asset_ids`. Don't upload them again.
+- Put screens on a page named "Remix 1", with id `remix-1`. Fixes go on the next page.
+- Build only the screens the captain names, then stop.
+- Write `remix/canvas.md` as "When you finish" says. Add each screen's source: its direction, round, and file.
+
 ## Use the real design system
 
 - Install the design system the captain named: copy its tokens server-side and add its `designSystems` record to `canvas.json`, as the type's instructions say.

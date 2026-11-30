@@ -35,6 +35,7 @@ const STAGES = [
   'Crit',
   'Revise',
   'Your pick',
+  'Remix',
   'Build-out',
   'Figma',
 ]

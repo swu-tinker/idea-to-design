@@ -123,7 +123,7 @@ Each direction name links to its canvas.
 
 The captain doesn't print this table in chat. In chat, it sends short one-line updates.
 
-If you close the panel, type `/pipeline` to open it again. The panel shows the newest run that changed in the last 24 hours. It reads `pipeline.md` in the run folder, which the captain rewrites at every step.
+If you close the panel, type `/pipeline` to open it again. The panel shows the newest run that changed in the last 24 hours. It reads `pipeline.md` in the run folder, which the captain updates at every step with `run-log.mjs`.
 
 ## Designer agents check each screen once
 
@@ -140,6 +140,21 @@ The plugin names no design system. It decides what to do from what each system h
 - **It checks for updates each run.** Claude Design gives each system a version stamp. If the stamp changed, the run downloads the styles again. A run that already started keeps the copy it began with, so every direction matches.
 - **A system with no styles to load skips the download.** The run still reads its README.
 
+## Remixing directions
+
+At "Your pick," you can remix instead of picking one direction. A remix keeps one direction's flow, the **host**, and brings in parts of the others.
+
+1. Name the host, like "Host is A."
+2. Pin comments on the canvases, on the exact part you mean. Start each one with a tag:
+   - **KEEP:** bring this into the remix.
+   - **CHANGE:** use it, but change something. Say what.
+   - **DROP:** leave this out.
+3. The captain reads your comments back as a plan, one row per screen. Nothing is built until you say yes.
+4. A designer agent builds the first changed screen, and you check it. Then it builds the rest on a new "Remix" canvas.
+5. To fix things, pin CHANGE comments on the remix canvas. Each round of fixes goes on a new page.
+
+You can also remix weeks later, in a new session: `/idea-to-design:remix <run name>`. It catches up from the run folder and tells you if the repo or design system changed since.
+
 ## Where things are saved
 
 Each run gets a folder in your current project: `design-runs/<feature>/`.
@@ -153,15 +168,17 @@ It also holds `timings.md`, a time log for the run. When the run ends, the capta
 | File | What it does |
 |---|---|
 | `skills/idea-to-design/SKILL.md` | The captain. Runs the pipeline and holds the settings. |
+| `skills/remix/SKILL.md` | The captain's steps for a remix. Loads only when you remix. |
 | `agents/scout.md` | Reads the repo, read-only, and writes `context.md`. |
 | `agents/baseline.md` | Rebuilds today's screens from the repo, and checks each one against a picture of the real product. |
-| `agents/designer.md` | Builds one direction on a canvas. One copy runs per direction. |
+| `agents/designer.md` | Builds one direction on a canvas. One copy runs per direction. It also does the build-out and remix jobs. |
 | `agents/crit-platform.md` | Checks design platform rules. |
 | `agents/crit-ux.md` | Checks UX and UI: flow, clarity, edge cases, layout, and hierarchy. |
 | `agents/crit-a11y.md` | Checks accessibility. |
 | `agents/crit-brief.md` | Checks that the design solves the brief. |
 | `skills/crit-steps/SKILL.md` | Shared review steps and findings format for crit agents. |
 | `skills/design-platform-rules/SKILL.md` | General design rules. A fallback: the repo's own rules come first. |
+| `scripts/run-log.mjs` | Keeps the run's `pipeline.md` and `timings.md`. The captain sends one command per event. At the end, it adds the time summary. |
 | `scripts/sort-crit.py` | Sorts crit findings from one file per lens into one fix list per direction. |
 | `scripts/ds-cache.mjs` | Keeps one saved copy of a design system's styles and fonts for all runs, and checks its version stamp. |
 | `scripts/screen-check/add-screen.mjs` | One command per screen: adds it to `canvas.json`, runs the check, and sets its height. |

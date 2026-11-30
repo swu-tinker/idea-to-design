@@ -36,6 +36,7 @@ Use these words exactly this way, in your messages and in every brief you give a
 | **key moments** | In a big flow, the 3–4 screens where the directions really differ. Only these are designed while exploring. |
 | **explore** | Stages 4–6: several directions, crit, and revise, so the prompter can pick one. |
 | **build-out** | Stage 7: building the full flow for the picked direction. Only for big flows. |
+| **remix** | One design built from pieces of several directions. The `remix` skill runs it. |
 | **spine** | The shared parts every segment uses: the page frame, step bar, repeated patterns, and sample data. Built first, by the picked direction's designer agent. |
 | **segment** | One stretch of a big flow, like Profile or Billing, built by its own designer agent. |
 | **stitch** | Joining all segments into one flow: placing them, linking them, and fixing the seams. Done by the picked direction's designer agent. |
@@ -85,10 +86,10 @@ The agent files don't set a model or effort on purpose, so this table is the one
 - **Plugin folder.** This skill's file sits in `<plugin folder>/skills/idea-to-design/`. Work out the plugin folder from that path. Give it to every designer agent, so they can run `<plugin folder>/scripts/screen-check/add-screen.mjs`.
 
 - **Run folder.** Pick a short kebab-case slug for the feature. Save everything in `design-runs/<slug>/` in the current working directory. Helper agents get this path and read from it.
-- **Save the settings.** Write the settings this run uses to `settings.md` in the run folder, before Stage 1. Then write `pipeline.md`, as "Pipeline table" says.
+- **Save the settings.** Write the settings this run uses to `settings.md` in the run folder, before Stage 1. Then run `run-log.mjs init`, as "Bookkeeping" says.
 - **Resume.** If `design-runs/<slug>/` already exists, read `settings.md`, `decisions.md`, and `pipeline.md`. Pick up after the last finished stage. Tell the prompter where you're resuming. If `settings.md` names a design system, read its `project/README.md` again to get today's version stamp. If the stamp differs from the one in `settings.md`, tell the prompter in one line that the design system changed since the run started. The run keeps the copy it started with, so every direction matches.
 - **Log decisions.** After each pause, add what the prompter chose to `decisions.md`, with the date.
-- **Log times.** Add a line to `timings.md` at each moment "Stage times" lists.
+- **Log with `run-log.mjs`.** It writes `pipeline.md` and `timings.md` for you. See "Bookkeeping."
 - **Don't run `rm`.** Leave working files where they are. Delete only when the prompter asks.
 - **Pause only where marked ⏸.** Between pauses, keep going without asking.
 - **Plain words.** Keep messages to the prompter short. Lead with what you need from them.
@@ -102,7 +103,7 @@ The pipeline table lives in `pipeline.md`. A side panel shows it live, so **neve
 
 **In chat, keep updates short.** When something changes, write one line saying what, like "Direction B finished round 2." Add only the details the prompter needs. When the direction canvases are made, list their links once in chat.
 
-**Format of the direction table:** one row per direction, one column per stage. Add a "Round 3" column only when `revision_rounds` is 2. If there's a baseline canvas, link it on one line above the table.
+**Format of the direction table:** one row per direction, one column per stage. Add a "Round 3" column to the `table` command only when `revision_rounds` is 2. If there's a baseline canvas, link it on one line above the table.
 
 ```
 Baseline: [canvas](<link>) ✓
@@ -121,66 +122,28 @@ Baseline: [canvas](<link>) ✓
 
 The file also lets a resumed run show where things stood.
 
-### pipeline.md starts at Setup
+## Bookkeeping
 
-Write `pipeline.md` from the start of the run. Add the direction table once the direction canvases exist, in Stage 4.
+`<plugin folder>/scripts/run-log.mjs` keeps `pipeline.md` and `timings.md`. Never write either file by hand. Send one command at each moment below, in the same message as your other work. Chain several with `&&`.
 
-**When to write it:**
+| Moment | Command |
+|---|---|
+| Right after you save `settings.md` | `init <run>` |
+| Move to the next stage | `stage <run> next <Stage>` |
+| A stage that runs beside another starts or ends | `stage <run> start <Stage>` or `end <Stage>` |
+| No screens to rebuild | `stage <run> skip Baseline` |
+| A count on the working stage | `stage <run> count Crit 2/4` |
+| Helper agents start or finish | `helper <run> start "designer A" "designer B"` (or `end`, `fail`) |
+| A ⏸ pause starts | `wait <run> "<what the prompter must answer>"` |
+| The prompter answers | `answered <run>` |
+| The baseline canvas exists | `line <run> baseline "Baseline: [canvas](<link>) ●"` |
+| The direction canvases exist | `table <run> dirs "<Feature>" "Round 1,Crit,Round 2,Your pick,Figma"`, then `row <run> dirs A "[Dir A](<link>)"` per direction |
+| A direction's cell changes | `cell <run> dirs A "Crit" "● 2/4"` |
+| The run ends | `summary <run>`. Tell the prompter the line it prints. |
 
-- First, right after you save `settings.md`.
-- At every stage change.
-- Each time a helper agent starts or finishes.
-- At every ⏸ pause, and again when the prompter answers.
-
-Always rewrite the whole file. Never print it in chat.
-
-**Format:** a status header first. Then a blank line. Then the baseline line and direction table, once they exist.
-
-```
-Stages: ✓ Setup · ✓ Scout · ✓ Brief · ✓ Baseline · ✓ Directions · ✓ Design · ● Crit 1/4 · ○ Revise · ○ Your pick · ○ Figma
-Now: Crit. UX/UI, platform and accessibility crit agents are still reviewing.
-Helpers: ✓ scout · ✓ baseline · ✓ designer A · ● crit-ux · ● crit-a11y
-Waiting on you: nothing
-
-Baseline: [canvas](<link>) ✓
-
-<the direction table, as above>
-```
-
-- **Stages:** use these names, in this order: Setup, Scout, Brief, Baseline, Directions, Design, Crit, Revise, Your pick, Build-out, Figma.
-- Include Build-out only for big flows.
-- Put a mark before each stage. Use `✓` done, `●` working, `○` not started, `✗` failed.
-- If the scout finds no screens to rebuild, write Baseline as `– Baseline skipped`.
-- You may add a short count after the working stage, like `● Crit 1/4`.
-- Separate stages with ` · `.
-- **Now:** one sentence on what is happening right now.
-- **Helpers:** each helper agent started so far, with its mark. Use names like `scout`, `designer A`, `crit-ux`.
-- **Waiting on you:** `nothing` while you work. At a ⏸ pause, name what the prompter must answer, in one line.
-- Leave out a header line that has nothing yet. Early on, the file may hold only Stages and Now.
-- Skip the table until the direction canvases exist.
-
-## Stage times
-
-Keep a time log in `timings.md` in the run folder. It shows which stage is slow, so the plugin can be tuned later.
-
-**Add one line at each of these moments:**
-
-- A stage starts or ends.
-- A helper agent starts or finishes.
-- A ⏸ pause starts, and again when the prompter answers.
-
-Use this command, so the time comes from the computer's clock. Never guess a time.
-
-```bash
-echo "$(date '+%Y-%m-%d %H:%M:%S') | <what> | <event>" >> <run folder>/timings.md
-```
-
-- `<what>` is a stage name from the pipeline table, or a helper name like `designer A` or `crit-ux`.
-- `<event>` is `start`, `end`, `waiting`, or `answered`.
-- Only add lines. Never rewrite the file. A resumed run keeps adding to it.
-- Send this command in the same message as your `pipeline.md` update, so it costs no extra turn. Log several moments in one command when they happen together.
-
-**When the run ends,** read `timings.md` and add a short table at the bottom: minutes of work per stage, minutes spent waiting on the prompter, and the slowest helper agent. Tell the prompter the total work time and the slowest stage, in one line.
+- Run it as `node <plugin folder>/scripts/run-log.mjs <command> ...`.
+- Add `--now "<one sentence>"` to any command to update the "Now" line.
+- A build-out table works the same way: `table <run> buildout "Build-out (Dir B)" "Spine,<Segment 1>,...,Stitch,Crit"`.
 
 ## Stage 1: Scout
 
@@ -289,7 +252,7 @@ For each direction, write:
 
 1. If you don't have the Design type link yet, call `Artifact` with `action: "quickstart"` and `intent: "design"`.
 2. Make the canvases **one at a time, one Artifact call per message.** Several create calls in one message can be refused. For each direction, publish once with that `type_url`, a `title` like "<Feature> – Direction <X>: <direction name>", and `auto_open: "after_first_write"`. Send no files. Save each returned link in `direction-<x>/canvas.md`.
-3. Update `pipeline.md` with the direction table. In chat, list each direction's canvas link once. Tell the prompter the canvases will fill in as each designer agent works.
+3. Make the direction table with `table` and `row`. In chat, list each direction's canvas link once. Tell the prompter the canvases will fill in as each designer agent works.
 
 **Then start one `designer` agent per direction,** all in one message so they run at the same time. Set `model` and `effort` from the designer settings. Give each:
 
@@ -339,15 +302,15 @@ Crit agents only read the canvases. They never write to them. Each canvas has on
 3. If `revision_rounds` is 2, run Stage 5 and this step once more, with the same designer agents. Otherwise go on.
 4. ⏸ Show the prompter every canvas link. Each canvas now has round 1 with crit notes, and the new round on its own page. For each direction, give the idea in one line and the top 2 crit fixes made. List the directions in letter order. **Never rank them or say which one you'd pick.** The pick is the prompter's, and a ranking would sway them. Ask what's next. Options:
    - Pick one direction.
-   - Mix them (they describe what to take from each).
+   - Remix: take pieces from several directions. Load the `remix` skill and follow it.
    - Send one back for another pass (they say what to change).
    - **Another pass:** send the notes to that direction's original designer agent with `SendMessage`. If it can't be reached, start a new one as in step 2.
-   - **A mix, or a major rework:** start a **new** `designer` agent with clear notes, and `model` and `effort` from the designer settings. A fresh agent won't hold on to the old version. It makes a new canvas.
+   - **A major rework:** start a **new** `designer` agent with clear notes, and `model` and `effort` from the designer settings. A fresh agent won't hold on to the old version. It makes a new canvas.
    Then ask again.
 
 Remind the prompter: canvases start private. They share them from the page's Share menu.
 
-Once the prompter picks a direction: if this is a big flow, go to Stage 7. Otherwise go to Stage 8.
+Once the prompter picks a direction, or a remix is done: if this is a big flow, go to Stage 7. Otherwise go to Stage 8.
 
 ## Stage 7: Build-out ⏸ (only for big flows)
 
@@ -367,7 +330,7 @@ Only you can start agents. Helper agents can't start other agents, so you coordi
 
 **6.** ⏸ Show the canvas link, the number of screens, and the top crit fixes. Ask whether to go on to Figma.
 
-During a build-out, add a second small table under the direction table in `pipeline.md`:
+During a build-out, add a build-out table with `table <run> buildout ...`:
 
 ```
 Build-out (Dir B)   Spine   <Segment 1>   <Segment 2>   <Segment 3>   Stitch   Crit
@@ -378,7 +341,7 @@ Build-out (Dir B)   Spine   <Segment 1>   <Segment 2>   <Segment 3>   Stitch   C
 
 1. ⏸ Ask which Figma file to send to, or whether to make a new one. Confirm before you write to any Figma file. Writing to Figma changes a shared file.
 2. Load the Figma tools. Follow the Figma plugin's `figma-use` skill before writing.
-3. Send the chosen screens from the newest round only. After a build-out, send the newest "Full flow" page. Leave out older rounds, baseline screens, and sticky notes. If there's more than one view, put each view on its own page, named after the direction and the view.
+3. Send the chosen screens from the newest round only. After a build-out, send the newest "Full flow" page. After a remix, send the remix canvas's newest page. Leave out older rounds, baseline screens, and sticky notes. If there's more than one view, put each view on its own page, named after the direction and the view.
 4. Write the Figma link to `decisions.md` and tell the prompter it's done.
 
 ## If something goes wrong
