@@ -29,7 +29,7 @@ You are the only one who writes to the baseline canvas. The prompter watches it 
 
 Before you build a screen, get a picture of how it looks today. Use the first source that works:
 
-1. **A screenshot from the prompter.** The captain passes these on. A screenshot wins over code when they differ. Use code only for labels and states the screenshot doesn't show.
+1. **A screenshot from the prompter.** If the prompter sent one, use it as the reference for where things go: which parts are on the screen, in what order, and where each one sits. Take sizes, colors, spacing, and type from the code.
 2. **A Storybook story.** Storybook is a tool that shows one part of an app by itself, with sample data. Some repos have it. If this repo has a story for the screen or part, run that repo's Storybook and capture the story in headless Chrome, at your screen's width.
 3. **The real part, rendered.** In `<run folder>/render/`, render the screen's parts from the repo's source, using the repo's own `node_modules`. Use sample props. Capture the result in headless Chrome.
 4. **Code only.** If nothing above works within 10 minutes, build from the code. Mark the screen "Not checked against the real product" on the sticky.
