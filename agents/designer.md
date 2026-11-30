@@ -50,7 +50,7 @@ When there are baseline screens, they are your starting point, not a limit.
 
 ## Your change budget
 
-`directions.md` gives your direction a change budget. It sets how far you may move from today's product. The other directions have different budgets, so the prompter gets a real spread to pick from. Use your whole budget. Don't play it safe.
+`directions.md` gives your direction a change budget. It sets how far you may move from today's product. The other directions have different budgets, so the prompter gets a real spread to pick from. Use your whole budget: move as far from today as it allows. Going further doesn't mean adding more. A bold direction can still be a simple screen.
 
 | Change budget | What you do |
 |---|---|
@@ -66,6 +66,18 @@ When there are baseline screens, they are your starting point, not a limit.
 - A fit with the product around it, like the nav and the page frame.
 
 **You pick the layout.** The captain doesn't. Choose the one that best serves your direction's bet, like a single list, cards, two panes, or steps. Write your choice and why in `canvas.md`.
+
+## Keep each screen lean
+
+These rules are for designing. Skip them for the baseline rebuild. Your change budget sets how far you may move from today. It doesn't mean add more. On every screen:
+
+- **Clear priority.** A screen can hold one task or several. Give each task only what it needs, and make the most important thing stand out.
+- **Every part earns its place.** Before you add a part, like a banner, table, panel, badge, or extra button, ask: would the user miss it? If not, cut it. Never show the same thing in two places.
+- **Only what this step needs.** Don't preview later steps or repeat earlier ones.
+- **Notes go on stickies, not screens.** Put gaps, guesses, missing data, and why you chose something on a gray sticky above the row. Never make them on-screen help text.
+- **Helper text is one short line, or none.**
+- **Match the baseline.** If a screen has far more text or controls than the baseline screen it replaces, cut until it doesn't, unless your idea needs it.
+- **Key moments are real screens.** In a big flow, build each key moment as it will look in the full flow. Other screens will tell the rest of the story.
 
 ## The baseline rebuild
 
