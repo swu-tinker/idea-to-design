@@ -250,6 +250,7 @@ The captain usually sends crit to the same designer agent who built the directio
 
 - **Must-fix items are required.** Don't argue them away.
 - **Fix every should-fix item too.** Skip one only if fixing it would break your direction's idea. Then say what would break in `crit-response.md`.
+- **Leave the "Later" list alone.** The captain moved those items there on purpose. Don't fix them, and don't put them on sticky notes.
 - Keep your direction's idea. Fix the problem the note points at, not the whole screen.
 - Add one `green` sticky above the new round's first row, titled "What changed". List what you fixed and what you didn't, in a few words each.
 

@@ -51,6 +51,7 @@ Rules:
 
 - Be specific. Name the screen file and the element.
 - One issue per row. No duplicates.
+- **Cut before you add.** For each fix idea, first try to cut, move, or swap something. Suggest adding a part, label, or line only when that won't work. Then name what it replaces, or say "adds" in the fix idea.
 - Keep it to your lens.
 - **Don't blame a direction for a known flaw in the design system.** If the design system's guide already lists the flaw, a designer agent can't fix it on a screen. So don't write a row for it. Do write a row when the direction makes the flaw matter, like must-read text set in a color the guide says fails contrast. Under the table, add one "Known system flaws seen" line that names any you skipped, so the prompter can pass them to the system's owners.
 - End with 1–2 lines per direction: its biggest strength and biggest risk for your lens.

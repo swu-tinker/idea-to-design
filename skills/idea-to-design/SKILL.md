@@ -313,13 +313,18 @@ Start 4 crit agents in one message: `crit-platform`, `crit-ux`, `crit-a11y`, `cr
 
 When they finish, sort the findings by direction. **Use the plugin's sort script. Don't read the crit files whole.** They're long, and you need your memory clear for the calls ahead.
 
-1. If you have notes for every designer agent, like a design system flaw that every direction hit, write them to `captain-notes.md` in the run folder first.
+1. If you have notes for every designer agent, like a design system flaw that every direction hit, write them to `captain-notes.md` in the run folder first. Keep captain notes to things every direction must change. Two or three at most.
 2. Run the script. It lives in this plugin's `scripts/` folder, two levels up from this skill's folder:
    ```bash
    python3 <plugin folder>/scripts/sort-crit.py <run folder> --notes <run folder>/captain-notes.md
    ```
    Leave out `--notes` if you have none. It writes `direction-<x>/crit-to-fix.md` for each direction, must-fix items first, each tagged with its lens. It prints counts per direction.
 3. **Merge must-fix duplicates by hand.** Read only the must-fix rows of each `crit-to-fix.md`. Where two lenses flagged the same problem, keep the most severe copy and drop the other. Leave should-fix rows as they are. The list tells designer agents to fix overlaps once.
+4. **Pick the top 5 should-fix items per direction.** Read only the should-fix rows of each `crit-to-fix.md`. Keep the 5 that matter most, using these rules in order:
+   1. Keep what blocks or confuses end users most.
+   2. Prefer fixes that cut, move, or swap over fixes that add.
+   3. Drop a fix that adds something, unless end users get stuck without it.
+   Move the rest under a `## Later` heading at the end of the file, and update the counts at the top. Later items aren't lost. They come back at build-out.
 
 The designer agent copies these findings onto the canvas as sticky notes.
 
@@ -327,7 +332,7 @@ Crit agents only read the canvases. They never write to them. Each canvas has on
 
 ## Stage 6: Revise ⏸
 
-1. **Send the crit back to the designer agent who built it.** The agent that built a direction knows its canvas and why it made each choice. So it fixes notes without breaking the idea behind them. For each direction, use `SendMessage` to the agent ID from Stage 4. Send all of them in one message so they run at the same time. Tell each: "Crit is in. First, post the crit on your canvas as sticky notes under the round you're revising, and publish. Then build the next round on a new page, without changing the old round. Read `direction-<x>/crit-to-fix.md`. Fix every must-fix and should-fix item. If a should-fix would break your direction's idea, skip it and say why in `direction-<x>/crit-response.md`."
+1. **Send the crit back to the designer agent who built it.** The agent that built a direction knows its canvas and why it made each choice. So it fixes notes without breaking the idea behind them. For each direction, use `SendMessage` to the agent ID from Stage 4. Send all of them in one message so they run at the same time. Tell each: "Crit is in. First, post the crit on your canvas as sticky notes under the round you're revising, and publish. Then build the next round on a new page, without changing the old round. Read `direction-<x>/crit-to-fix.md`. Fix every must-fix and should-fix item. Don't act on the "Later" list. If a should-fix would break your direction's idea, skip it and say why in `direction-<x>/crit-response.md`."
 2. **Start a new designer agent only if the original can't be reached.** This happens when the run picked up in a new session, or the message fails. Start a `designer` agent with `model` and `effort` from the designer settings, and give it the same message plus the run folder path and direction letter. It catches up from `canvas.md` and the crit files. Note its ID as the new owner of that direction.
 3. If `revision_rounds` is 2, run Stage 5 and this step once more, with the same designer agents. Otherwise go on.
 4. ⏸ Show the prompter every canvas link. Each canvas now has round 1 with crit notes, and the new round on its own page. For each direction, give the idea in one line and the top 2 crit fixes made. List the directions in letter order. **Never rank them or say which one you'd pick.** The pick is the prompter's, and a ranking would sway them. Ask what's next. Options:
