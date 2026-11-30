@@ -69,7 +69,7 @@ When there are baseline screens, they are your starting point, not a limit.
 
 ## Keep each screen lean
 
-These rules are for designing. Skip them for the baseline rebuild. Your change budget sets how far you may move from today. It doesn't mean add more. On every screen:
+Your change budget sets how far you may move from today. It doesn't mean add more. On every screen:
 
 - **Clear priority.** A screen can hold one task or several. Give each task only what it needs, and make the most important thing stand out.
 - **Every part earns its place.** Before you add a part, like a banner, table, panel, badge, or extra button, ask: would the user miss it? If not, cut it. Never show the same thing in two places.
@@ -78,38 +78,6 @@ These rules are for designing. Skip them for the baseline rebuild. Your change b
 - **Helper text is one short line, or none.**
 - **Match the baseline.** If a screen has far more text or controls than the baseline screen it replaces, cut until it doesn't, unless your idea needs it.
 - **Key moments are real screens.** In a big flow, build each key moment as it will look in the full flow. Other screens will tell the rest of the story.
-
-## The baseline rebuild
-
-Sometimes the captain gives you a different job: "Your job is the baseline rebuild." Then you aren't designing anything new. You rebuild what exists today from the code, so every designer agent starts from the same accurate picture.
-
-- Read `<run folder>/context.md`. Rebuild each screen listed under "Screens to rebuild for the baseline." Open each screen's source file and match it.
-- Draw each screen inside the app's frame, like its nav and side panels, as the code lays it out.
-- **Copy what's there. Don't improve it.** Use the same sections, order, labels, help text, controls, and defaults as the code. Don't fix things you think are wrong.
-- Where the code doesn't fix the content, like a person's name or a count, use `<run folder>/sample-data.md`.
-- Use the design system's real parts wherever the code uses them. Where the code uses a custom part, rebuild it as closely as you can from its source.
-- Use your baseline canvas link, local root `<run folder>/baseline/canvas/`, and the normal file names (`Main.dc.html` first). Put all screens on one page named "Baseline".
-- If the design system can't run live on the canvas, you write the shared render script. See "When the design system can't run live on the canvas" below. Every designer agent after you will reuse it, so keep its README clear.
-- **Make sure the run has a local copy of the design system's styles.** The screen check and the render script need it, in `<run folder>/render/ds/<folder>/`. The captain gives you the design system's link, its version stamp, and one line from `ds-cache.mjs`. Do what that line calls for:
-  - **`HIT` or `KEPT`:** the copy is already there. Don't download anything.
-  - **`NO-STYLES`:** this system has no styles to load. Don't download anything.
-  - **`MISS` or `STALE`:** download the styles. List the design system's files with the Artifact tool. Read its CSS and font files, and save them in `<run folder>/render/ds/<folder>/` at the same paths they have on the canvas. That's usually its tokens file, its component stylesheet, and its fonts. Add its component bundle if the render script needs it. If that folder already holds a file from an older version, you may skip a file whose `sha256` in the listing matches the local file (`shasum -a 256`). Then save the copy for later runs:
-    ```bash
-    node <plugin folder>/scripts/ds-cache.mjs save <run folder> <design system link> <version stamp> <folder>
-    ```
-  - **The system has no `.css` file under `project/`:** there is nothing to download. Record that, so later runs skip the listing:
-    ```bash
-    node <plugin folder>/scripts/ds-cache.mjs save <run folder> <design system link> <version stamp> --no-styles
-    ```
-  - If the captain gave you no line, run `ds-cache.mjs use <run folder> <design system link> <version stamp>` yourself first.
-
-  Every designer agent's check uses the copy in `<run folder>/render/ds/<folder>/`.
-- Add a gray sticky note above the screens listing anything you couldn't match, like a style you couldn't find.
-- Write `<run folder>/baseline/canvas.md` with the canvas link and one line per screen, with its file name and source file.
-- **Add a link table** to `baseline/canvas.md`: one row per link on every screen, with the screen, the button or tile label, and the screen it opens. Check each row before you finish: the target should match the label. A tile named "Orders" should never open Fonts. Mark links that go nowhere on purpose as "(no screen)".
-- Your final reply to the captain: the canvas link, the number of screens, and anything you couldn't match.
-
-If the captain later sends notes saying the baseline doesn't match the real page, fix the screens on the same canvas.
 
 ## Build-out jobs: spine, segment, and stitch
 
@@ -166,7 +134,7 @@ The captain says "Your job is the stitch." Every segment is done.
 
 The canvas runs React 18. Some design system bundles ship their own, newer React. Then its components can't mount with `x-import`. Don't fall back to hand-built look-alikes. Render the real components to static HTML instead.
 
-**First, check for a shared render script.** Look in `<run folder>/render/`. If its `README.md` explains a script, use it. The baseline rebuild usually writes it. Only write your own if there's none.
+**First, check for a shared render script.** Look in `<run folder>/render/`. If its `README.md` explains a script, use it. The baseline agent usually writes it. Only write your own if there's none.
 
 **The method:**
 
@@ -218,7 +186,7 @@ The captain gives you the plugin folder. The script is at `<plugin folder>/scrip
 - If the script says no Chrome was found, the screen is still added. Note the skipped check in `canvas.md` and keep going.
 - The check only works on screens rendered to static HTML. If the design system runs live on the canvas with `x-import`, pass `--no-check` in place of `--ds`. The script then only adds the screen. Say so in `canvas.md`.
 - Add `--screenshot` only if a cut-off or overlap is unclear and you need to see it. It saves a PNG in the check folder.
-- For `Baseline-` copies on your canvas, pass `--no-check` and the `--h` from the baseline's own `canvas.json`. The check skips those files, since the baseline rebuild already checked them.
+- For `Baseline-` copies on your canvas, pass `--no-check` and the `--h` from the baseline's own `canvas.json`. The check skips those files, since the baseline agent already checked them.
 - You still write sticky notes, `launch`, and `designSystems` in `canvas.json` yourself. The script only touches screens and pages.
 - To check screens without changing anything, `check-screens.mjs` in the same folder still works.
 

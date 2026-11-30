@@ -21,7 +21,8 @@ Use these words exactly this way, in your messages and in every brief you give a
 | **prompter** | The person who started this run and makes every decision at the pauses. Never a helper agent, and never the product's end users. |
 | **end user** | Someone who uses the product being designed, like a patient booking a visit. Crit, briefs, and directions talk about end users; just "users" means them too. |
 | **captain** | You. You run the pipeline, make the judgment calls, and are the only one who talks to the prompter. |
-| **designer agent** | A helper agent that builds screens on a canvas. It does one job at a time: a direction, the baseline rebuild, a spine, a segment, or a stitch. |
+| **designer agent** | A helper agent that builds screens on a canvas. It does one job at a time: a direction, a spine, a segment, or a stitch. |
+| **baseline agent** | The helper agent that rebuilds today's screens from the repo and checks them against a picture of the real product. |
 | **scout** | The helper agent that reads the repo and writes `context.md`. |
 | **crit agent** | One of the 4 reviewers. Each has one **lens**: UX/UI, platform, accessibility, or brief. |
 | **run folder** | `design-runs/<slug>/`. Every file for one run lives here. |
@@ -50,7 +51,7 @@ These are the defaults. Change them here to change every run.
 |---|---|---|---|
 | `repo` | required | a local folder path | The codebase to read, so designs fit what exists today. Every run needs one. |
 | `designers` | 3 | 2–5 | How many directions, and so how many designer agents |
-| `designer_model` | opus | haiku, sonnet, opus, fable | Model for every designer agent, including the baseline rebuild |
+| `designer_model` | opus | haiku, sonnet, opus, fable | Model for every designer agent, and the baseline agent |
 | `designer_effort` | medium | low, medium, high, xhigh, max | How hard designer agents think |
 | `scout_model` | opus | haiku, sonnet, opus, fable | Model for the repo scout |
 | `scout_effort` | medium | low, medium, high, xhigh, max | How hard the scout thinks |
@@ -72,7 +73,7 @@ The captain itself runs on whatever model and effort the session uses. Start the
 **Always pass the model and effort.** These settings tell you to set them, so always pass both on every Agent call:
 
 - `scout`: `model` = `scout_model`, `effort` = `scout_effort`.
-- `designer` agents, including the baseline rebuild: `model` = `designer_model`, `effort` = `designer_effort`.
+- `designer` agents and the `baseline` agent: `model` = `designer_model`, `effort` = `designer_effort`.
 - `crit-ux`: `model` = `ux_crit_model`, `effort` = `ux_crit_effort`.
 - `crit-platform`, `crit-a11y`, `crit-brief`: `model` = `crit_model`, `effort` = `crit_effort`.
 
@@ -242,7 +243,8 @@ Then start these two. They run at the same time. The baseline doesn't need the d
 
 1. Call `Artifact` with `action: "quickstart"` and `intent: "design"` to get the Design type link. Keep it for Stage 4.
 2. Make the baseline canvas: publish once with that `type_url`, a `title` like "<Feature> – Baseline", and `auto_open: "after_first_write"`. Send no files.
-3. Start one `designer` agent in the background, with `model` and `effort` from the designer settings. Tell it: "Your job is the baseline rebuild." Give it the run folder, the baseline canvas link, the design system, and the plugin folder. Also give it the design system's link and version stamp, and the line `ds-cache.mjs` printed in Stage 2, so it knows whether to download the styles. Tell it to use `sample-data.md` for any content the code doesn't fix, like names and counts.
+3. If the prompter shared screenshots of today's screens, save each one to `<run folder>/baseline/reference/`, named after its screen, like `Main.png`.
+4. Start one `baseline` agent in the background, with `model` and `effort` from the designer settings. Give it the run folder, the baseline canvas link, the design system, and the plugin folder. Also give it the design system's link and version stamp, and the line `ds-cache.mjs` printed in Stage 2, so it knows whether to download the styles. Name each screenshot in `baseline/reference/`, and the screen it shows.
 
 **Directions.** While the baseline builds, write one direction per designer agent in `directions.md`. Ground every direction in `context.md`: it should fit next to what's on the page today. Directions must differ in a real way: a different idea of the feature, not just a different look.
 
@@ -275,9 +277,9 @@ For each direction, write:
 3. Keep each direction's full screen list too. Stage 7 needs it.
 4. Write "Big flow: yes" in `decisions.md`.
 
-⏸ **Pause once for both.** If the baseline rebuild is still running, say so in one line and wait for it. You'll be told when it finishes. Then show the baseline canvas link and the directions as a short table, with a column for each direction's change budget. Ask the prompter to check both:
+⏸ **Pause once for both.** If the baseline agent is still running, say so in one line and wait for it. You'll be told when it finishes. Then show the baseline canvas link and the directions as a short table, with a column for each direction's change budget. Ask the prompter to check both:
 
-- **Does the baseline match the real page?** Also show the link table from `baseline/canvas.md`. Point out any row where the label and the screen it opens don't match. If anything is wrong, send the notes to the baseline designer agent with `SendMessage`, then ask again.
+- **Does the baseline match the real page?** Also show, from `baseline/canvas.md`, what each screen was checked against, and the link table. Point out any screen marked "Not checked against the real product", and any row where the label and the screen it opens don't match. If anything is wrong, send the notes to the baseline agent with `SendMessage`, then ask again.
 - **Approve, swap, or edit the directions.** This includes each change budget.
 - **For a big flow:** say "This flow is about N screens. I'll explore only these key moments across the directions. After you pick one, I'll build the full flow for that direction." List the key moments and ask the prompter to approve them.
 

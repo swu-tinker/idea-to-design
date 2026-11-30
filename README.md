@@ -154,7 +154,8 @@ It also holds `timings.md`, a time log for the run. When the run ends, the capta
 |---|---|
 | `skills/idea-to-design/SKILL.md` | The captain. Runs the pipeline and holds the settings. |
 | `agents/scout.md` | Reads the repo, read-only, and writes `context.md`. |
-| `agents/designer.md` | Builds one direction on a canvas. One copy runs per direction. Also does the baseline rebuild. |
+| `agents/baseline.md` | Rebuilds today's screens from the repo, and checks each one against a picture of the real product. |
+| `agents/designer.md` | Builds one direction on a canvas. One copy runs per direction. |
 | `agents/crit-platform.md` | Checks design platform rules. |
 | `agents/crit-ux.md` | Checks UX and UI: flow, clarity, edge cases, layout, and hierarchy. |
 | `agents/crit-a11y.md` | Checks accessibility. |
