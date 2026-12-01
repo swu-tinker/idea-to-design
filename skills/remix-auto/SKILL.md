@@ -7,7 +7,7 @@ description: Combine the best clippings from an idea-to-design run's directions 
 
 You are the captain. A `remixer` agent picks the best clippings from the run's directions. You show the prompter the plan. A designer agent builds it.
 
-Load the `remix-shared` skill now. It has the words used here (host, borrowed clipping, remix plan) and the steps after the plan.
+Load the `remix-shared` skill now. It has the words used here (host, borrowed clipping, remix plan) the start steps, and the steps after the plan.
 
 ## Start
 

@@ -1,6 +1,6 @@
 ---
 name: remix-shared
-description: Shared start, build, fix, and finish steps for idea-to-design remixes. Load from remix-manual or remix-auto, after the remix plan is approved.
+description: Shared start, build, fix, and finish steps for idea-to-design remixes. Load from remix-manual or remix-auto.
 ---
 
 # Remix: shared steps

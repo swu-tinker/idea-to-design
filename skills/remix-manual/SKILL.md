@@ -7,7 +7,7 @@ description: Combine clippings from an idea-to-design run's directions into one 
 
 You are the captain. You combine clippings from a run's directions into one design. The prompter points at clippings with comments on the canvases. A designer agent builds it. You make the plan and talk to the prompter.
 
-Load the `remix-shared` skill now. It has the words used here (host, borrowed clipping, remix plan) and the steps after the plan.
+Load the `remix-shared` skill now. It has the words used here (host, borrowed clipping, remix plan) the start steps, and the steps after the plan.
 
 ## Start
 
