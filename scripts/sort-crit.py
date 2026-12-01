@@ -22,7 +22,7 @@ import pathlib
 import sys
 
 LENS_NAMES = {"ux": "UX/UI", "platform": "Platform", "a11y": "Accessibility", "brief": "Brief"}
-SEVERITY_RANK = {"must fix": 0, "should fix": 1, "nice to have": 2}
+SEVERITY_RANK = {"must fix": 0, "should fix": 1}
 
 
 def read_rows(crit_dir):
@@ -37,7 +37,7 @@ def read_rows(crit_dir):
             if len(letter) != 1 or not letter.isalpha() or not letter.isupper():
                 continue  # header, divider, or a table that isn't findings
             _, view, screen, issue, severity, why, fix = cells[:7]
-            rank = SEVERITY_RANK.get(severity.lower(), 3)
+            rank = SEVERITY_RANK.get(severity.lower(), 2)
             rows.setdefault(letter, []).append((rank, lens, view, screen, issue, severity, why, fix))
     return rows
 
@@ -46,12 +46,12 @@ def write_lists(run, rows, notes):
     summary = []
     for letter, items in sorted(rows.items()):
         items.sort(key=lambda r: (r[0], r[1]))
-        counts = [sum(1 for r in items if r[0] == i) for i in range(3)]
+        counts = [sum(1 for r in items if r[0] == i) for i in range(2)]
         out = [
             f"# Crit to fix — Direction {letter}",
             "",
             f"From {len({r[1] for r in items})} crit agents. "
-            f"Must fix: {counts[0]}. Should fix: {counts[1]}. Nice to have: {counts[2]}.",
+            f"Must fix: {counts[0]}. Should fix: {counts[1]}.",
             "Must-fix items come first. Rows that say the same thing from two lenses: fix once.",
             "",
         ]
@@ -67,7 +67,7 @@ def write_lists(run, rows, notes):
         folder = run / f"direction-{letter.lower()}"
         folder.mkdir(exist_ok=True)
         (folder / "crit-to-fix.md").write_text("\n".join(out) + "\n")
-        summary.append(f"{letter}: {len(items)} findings, {counts[0]} must fix, {counts[1]} should fix, {counts[2]} nice to have")
+        summary.append(f"{letter}: {len(items)} findings, {counts[0]} must fix, {counts[1]} should fix")
     return summary
 
 

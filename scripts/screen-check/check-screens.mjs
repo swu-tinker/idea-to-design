@@ -118,7 +118,7 @@ const results = [];
 for (const file of screens) {
   if (!fs.existsSync(path.join(dir, file))) { console.log(`${file}: missing file, skipped`); continue; }
   const { b, html } = buildPage(file, true);
-  if (!b.w || !b.h) { console.log(`${file}: no frame size in canvas.json, skipped`); continue; }
+  if (!b.w || !b.h) { console.log(`${file}: no screen size in canvas.json, skipped`); continue; }
   const page = path.join(outDir, file.replace('.dc.html', '.check.html'));
   fs.writeFileSync(page, html);
   const winH = Math.max(b.h, 1000);
@@ -151,9 +151,9 @@ for (const file of screens) {
 
   const parts = [];
   const diff = report.suggestedH - b.h;
-  if (dialogFits) parts.push(`dialog fits the ${b.h}px frame`);
-  else if (Math.abs(diff) > 40) parts.push(`frame ${b.h}px → set h to ${report.suggestedH} (${diff > 0 ? 'content is cut off' : `${-diff}px empty`})`);
-  else parts.push(`frame ${b.h}px fits`);
+  if (dialogFits) parts.push(`dialog fits the ${b.h}px screen`);
+  else if (Math.abs(diff) > 40) parts.push(`height ${b.h}px → set h to ${report.suggestedH} (${diff > 0 ? 'content is cut off' : `${-diff}px empty`})`);
+  else parts.push(`height ${b.h}px fits`);
   if (report.clipped.length) parts.push(`${report.clipped.length} cut-off text`);
   if (report.offRight.length) parts.push(`${report.offRight.length} past the right edge`);
   if (report.overlaps.length) parts.push(`${report.overlaps.length} overlapping text`);

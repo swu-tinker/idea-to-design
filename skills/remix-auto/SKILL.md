@@ -21,10 +21,10 @@ Follow Start in `remix-shared`. For the catch-up, read `settings.md`, `decisions
    - Remix budget:
      - **Medium:** swap the shell, change layouts, and change steps. This is the default.
      - **Big:** also change the entry point and the page around the flow, and add ideas no direction had.
-     - **Small:** borrow clippings and swap parts inside screens. Keep the shell and steps.
+     - **Small:** borrow clippings and swap components inside screens. Keep the shell and steps.
    No answer means the remixer decides, at medium.
 2. Start one `remixer` agent, with `model` = `remixer_model` and `effort` = `remixer_effort` from `settings.md`. If `settings.md` has neither, use fable and high, and say so. Give it the run folder, the plugin folder, the canvas links, the design system line from `settings.md`, the remix budget, and the prompter's notes. Tell it: "Write `remix/remix-plan.md`."
-3. ⏸ Show the plan in chat: the remix budget, the host and why, then one row per screen. Name each borrowed clipping, its direction and round, and the reason. Show the part swaps, what the remixer left out, and how many parts it checked. Then make one `AskUserQuestion` call:
+3. ⏸ Show the plan in chat: the remix budget, the host and why, then one row per screen. Name each borrowed clipping, its direction and round, and the reason. Show the component swaps, what the remixer left out, and how many components it checked. Then make one `AskUserQuestion` call:
    - One question per open item (max 3).
    - One multi-select question for "Worth trying." Only the ones the prompter picks go in the plan.
 4. Fix the plan until the prompter says yes. For small edits, change the plan yourself. Don't re-run the remixer.

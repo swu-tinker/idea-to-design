@@ -16,16 +16,16 @@ Number each rule so crit can cite it, like "Rule 2.1".
 
 ## 1. Design system
 
-- 1.1 Use design system components. Don't hand-build a part the system already has.
+- 1.1 Use design system components. Don't hand-build a component the system already has.
 - 1.2 Use tokens for color, type, spacing, and radius. No one-off values.
 - 1.3 Use the system's icon set only.
-- 1.4 When no part fits, a new part is fine. Build it from the system's tokens and smaller parts, and list it as a new part.
+- 1.4 When no component fits, a new one is fine. Build it from the system's tokens and smaller components, like primitives. List it as a new component.
 
 ## 2. Pages and flows
 
 - 2.1 One primary action per screen.
 - 2.2 Never add a required step to a key flow for an optional feature.
-- 2.3 Show every added cost before the person commits.
+- 2.3 Show every added cost before the end user commits.
 - 2.4 Optional add-ons are off by default.
 - 2.5 Match how nearby screens in the product already save, confirm, and show errors.
 
