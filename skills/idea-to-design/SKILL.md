@@ -36,7 +36,7 @@ Use these words exactly this way, in your messages and in every brief you give a
 | **key moments** | In a big flow, the 3–4 screens where the directions really differ. Only these are designed while exploring. |
 | **explore** | Stages 4–6: several directions, crit, and revise, so the prompter can pick one. |
 | **build-out** | Stage 7: building the full flow for the picked direction. Only for big flows. |
-| **remix** | One design built from pieces of several directions. The `remix` skill runs it. |
+| **remix** | One design built from clippings of several directions. `remix-manual` lets the prompter pick the clippings. `remix-auto` lets a `remixer` agent pick them. |
 | **spine** | The shared parts every segment uses: the page frame, step bar, repeated patterns, and sample data. Built first, by the picked direction's designer agent. |
 | **segment** | One stretch of a big flow, like Profile or Billing, built by its own designer agent. |
 | **stitch** | Joining all segments into one flow: placing them, linking them, and fixing the seams. Done by the picked direction's designer agent. |
@@ -60,6 +60,8 @@ These are the defaults. Change them here to change every run.
 | `crit_effort` | medium | low, medium, high, xhigh, max | How hard those crit agents think |
 | `ux_crit_model` | fable | haiku, sonnet, opus, fable | Model for the UX/UI crit agent (`crit-ux`) |
 | `ux_crit_effort` | high | low, medium, high, xhigh, max | How hard the UX/UI crit agent thinks |
+| `remixer_model` | fable | haiku, sonnet, opus, fable | Model for the `remixer` agent (`remix-auto`) |
+| `remixer_effort` | high | low, medium, high, xhigh, max | How hard the remixer thinks |
 | `revision_rounds` | 1 | 1–2 | How many crit-and-revise rounds before you review |
 | `split_at` | 10 | 6–30 | A direction with more screens than this explores only its key moments, then gets a build-out |
 
@@ -76,6 +78,7 @@ The captain itself runs on whatever model and effort the session uses. Start the
 - `scout`: `model` = `scout_model`, `effort` = `scout_effort`.
 - `designer` agents and the `baseline` agent: `model` = `designer_model`, `effort` = `designer_effort`.
 - `crit-ux`: `model` = `ux_crit_model`, `effort` = `ux_crit_effort`.
+- `remixer`: `model` = `remixer_model`, `effort` = `remixer_effort`.
 - `crit-platform`, `crit-a11y`, `crit-brief`: `model` = `crit_model`, `effort` = `crit_effort`.
 
 The agent files don't set a model or effort on purpose, so this table is the one place to change them. A follow-up sent with `SendMessage` keeps the model and effort the agent started with.
@@ -302,7 +305,7 @@ Crit agents only read the canvases. They never write to them. Each canvas has on
 3. If `revision_rounds` is 2, run Stage 5 and this step once more, with the same designer agents. Otherwise go on.
 4. ⏸ Show the prompter every canvas link. Each canvas now has round 1 with crit notes, and the new round on its own page. For each direction, give the idea in one line and the top 2 crit fixes made. List the directions in letter order. **Never rank them or say which one you'd pick.** The pick is the prompter's, and a ranking would sway them. Ask what's next. Options:
    - Pick one direction.
-   - Remix: take pieces from several directions. Load the `remix` skill and follow it.
+   - Remix: combine clippings from several directions. Ask which way. **Manual:** the prompter picks the clippings with comments. Load `remix-manual`. **Auto:** an agent picks them. Load `remix-auto`.
    - Send one back for another pass (they say what to change).
    - **Another pass:** send the notes to that direction's original designer agent with `SendMessage`. If it can't be reached, start a new one as in step 2.
    - **A major rework:** start a **new** `designer` agent with clear notes, and `model` and `effort` from the designer settings. A fresh agent won't hold on to the old version. It makes a new canvas.

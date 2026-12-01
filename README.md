@@ -142,18 +142,23 @@ The plugin names no design system. It decides what to do from what each system h
 
 ## Remixing directions
 
-At "Your pick," you can remix instead of picking one direction. A remix keeps one direction's flow, the **host**, and brings in parts of the others.
+At "Your pick," you can remix instead of picking one direction. A remix keeps one direction's flow, the **host**, and brings in clippings from the others. You choose who picks the clippings.
 
+**Manual: `/idea-to-design:remix-manual <run name>`**
 1. Name the host, like "Host is A."
-2. Pin comments on the canvases, on the exact part you mean. Start each one with a tag:
-   - **KEEP:** bring this into the remix.
-   - **CHANGE:** use it, but change something. Say what.
-   - **DROP:** leave this out.
+2. Pin comments on the canvases, on the exact spot you mean. Start each with a tag: **KEEP** (bring this in), **CHANGE** (use it, but change something), or **DROP** (leave it out).
 3. The captain reads your comments back as a plan, one row per screen. Nothing is built until you say yes.
+
+**Auto: `/idea-to-design:remix-auto <run name>`**
+1. Optionally name the host or give notes, like "keep B's cards."
+2. A `remixer` agent reads the brief, crit, repo, design system, and every direction. It picks the host and the clippings, and swaps in a better-fitting design system part where one exists. It gives a reason for each.
+3. You review the plan, change rows if you like, and say yes.
+
+**Then, for both**
 4. A designer agent builds the first changed screen, and you check it. Then it builds the rest on a new "Remix" canvas.
 5. To fix things, pin CHANGE comments on the remix canvas. Each round of fixes goes on a new page.
 
-You can also remix weeks later, in a new session: `/idea-to-design:remix <run name>`. It catches up from the run folder and tells you if the repo or design system changed since.
+You can also remix weeks later, in a new session. It catches up from the run folder and tells you if the repo or design system changed since.
 
 ## Where things are saved
 
@@ -168,10 +173,13 @@ It also holds `timings.md`, a time log for the run. When the run ends, the capta
 | File | What it does |
 |---|---|
 | `skills/idea-to-design/SKILL.md` | The captain. Runs the pipeline and holds the settings. |
-| `skills/remix/SKILL.md` | The captain's steps for a remix. Loads only when you remix. |
+| `skills/remix-manual/SKILL.md` | The captain's steps for a remix where you pick the clippings with comments. |
+| `skills/remix-auto/SKILL.md` | The captain's steps for a remix where an agent picks the clippings. |
+| `skills/remix-shared/SKILL.md` | The start, build, and fix steps both remixes share. |
+| `agents/remixer.md` | Reads every direction and plans the best remix. Read-only. |
 | `agents/scout.md` | Reads the repo, read-only, and writes `context.md`. |
 | `agents/baseline.md` | Rebuilds today's screens from the repo, and checks each one against a picture of the real product. |
-| `agents/designer.md` | Builds one direction on a canvas. One copy runs per direction. It also does the build-out and remix jobs. |
+| `agents/designer.md` | Builds one direction on a canvas. One copy runs per direction. It also does the build-out and remix build jobs. |
 | `agents/crit-platform.md` | Checks design platform rules. |
 | `agents/crit-ux.md` | Checks UX and UI: flow, clarity, edge cases, layout, and hierarchy. |
 | `agents/crit-a11y.md` | Checks accessibility. |
