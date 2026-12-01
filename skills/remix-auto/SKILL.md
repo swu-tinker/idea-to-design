@@ -19,16 +19,16 @@ Follow Start in `remix-shared`. For the catch-up, read `settings.md`, `decisions
    - Host: name one, or let the remixer decide.
    - Limits, like "keep B's cards."
    - Remix budget:
-     - **Small (polish):** fix flagged spots only.
-     - **Medium (mix):** borrow clippings and swap parts inside screens. This is the default.
-     - **Bold (rework):** also swap the shell, change layouts, and change steps.
+     - **Medium:** swap the shell, change layouts, and change steps. This is the default.
+     - **Big:** also change the entry point and the page around the flow, and add ideas no direction had.
+     - **Small:** borrow clippings and swap parts inside screens. Keep the shell and steps.
    No answer means the remixer decides, at medium.
 2. Start one `remixer` agent, with `model` = `remixer_model` and `effort` = `remixer_effort` from `settings.md`. If `settings.md` has neither, use fable and high, and say so. Give it the run folder, the plugin folder, the canvas links, the design system line from `settings.md`, the remix budget, and the prompter's notes. Tell it: "Write `remix/remix-plan.md`."
-3. ⏸ Show the plan in chat: the budget, the host and why, then one row per screen. Name each borrowed clipping, its direction and round, and the reason. Show the part swaps, what the remixer left out, and how many parts it checked. Then make one `AskUserQuestion` call:
+3. ⏸ Show the plan in chat: the remix budget, the host and why, then one row per screen. Name each borrowed clipping, its direction and round, and the reason. Show the part swaps, what the remixer left out, and how many parts it checked. Then make one `AskUserQuestion` call:
    - One question per open item (max 3).
    - One multi-select question for "Worth trying." Only the ones the prompter picks go in the plan.
 4. Fix the plan until the prompter says yes. For small edits, change the plan yourself. Don't re-run the remixer.
-5. Save it to `remix/remix-plan.md`, with the answers and the budget. Log the choices in `decisions.md`, and note that the remixer made them.
+5. Save it to `remix/remix-plan.md`, with the answers and the remix budget. Log the choices in `decisions.md`, and note that the remixer made them.
 
 ## Build and fix
 
