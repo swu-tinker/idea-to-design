@@ -236,7 +236,7 @@ For each direction, write:
 - **Each view:** for every view in the brief, what that view's end user does or sees, in 2–3 bullets.
 - **Where it fits:** which section of today's page it changes or joins.
 - **Bet:** what this direction believes about users.
-- **Screens:** the list of screens to build, grouped by view.
+- **Screens:** the list of screens to build, grouped by view. Each processing, success, and error state is its own screen.
 
 **Big flows.** Count each direction's screens. If any direction has more than `split_at`, don't design every screen in every direction:
 
@@ -301,6 +301,8 @@ The designer agent copies these findings onto the canvas as sticky notes.
 Crit agents only read the canvases. They never write to them. Each canvas has one writer, its designer agent, so publishes never collide.
 
 ## Stage 6: Revise ⏸
+
+⏸ Before designer agents start round 2, the prompter reviews round 1 and the crit notes.
 
 1. **Send the crit back to the designer agent who built it.** The agent that built a direction knows its canvas and why it made each choice. So it fixes notes without breaking the idea behind them. For each direction, use `SendMessage` to the agent ID from Stage 4. Send all of them in one message so they run at the same time. Tell each: "Crit is in. First, post the crit on your canvas as sticky notes under the round you're revising, and publish. Then build the next round on a new page, without changing the old round. Read `direction-<x>/crit-to-fix.md`. Fix every must-fix and should-fix item. Don't act on the "Later" list. If a should-fix would break your direction's idea, skip it and say why in `direction-<x>/crit-response.md`."
 2. **Start a new designer agent only if the original can't be reached.** This happens when the run picked up in a new session, or the message fails. Start a `designer` agent with `model` and `effort` from the designer settings, and give it the same message plus the run folder path and direction letter. It catches up from `canvas.md` and the crit files. Note its ID as the new owner of that direction.
