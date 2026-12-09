@@ -36,6 +36,7 @@ const STAGES = [
   'Revise',
   'Your pick',
   'Remix',
+  'Vary',
   'Build-out',
   'Figma',
 ]

@@ -21,7 +21,7 @@ Use these words exactly this way, in your messages and in every brief you give a
 | **prompter** | The person who started this run and makes every decision at the pauses. Never a helper agent, and never the product's end users. |
 | **end user** | Someone who uses the product being designed, like a patient booking a visit. Crit, briefs, and directions talk about end users; just "users" means them too. |
 | **captain** | You. You run the pipeline, make the judgment calls, and are the only one who talks to the prompter. |
-| **designer agent** | A helper agent that builds screens on a canvas. It does one job at a time: a direction, a spine, a segment, a stitch, or a remix. |
+| **designer agent** | A helper agent that builds screens on a canvas. It does one job at a time: a direction, a spine, a segment, a stitch, a remix, or a variation. |
 | **baseline agent** | The helper agent that rebuilds today's screens from the repo and checks them against a picture of the real product. |
 | **scout** | The helper agent that reads the repo and writes `context.md`. |
 | **crit agent** | One of the 4 reviewers. Each has one **lens**: UX/UI, platform, accessibility, or brief. |
@@ -37,6 +37,8 @@ Use these words exactly this way, in your messages and in every brief you give a
 | **explore** | Stages 4–6: several directions, crit, and revise, so the prompter can pick one. |
 | **build-out** | Stage 7: building the full flow for the picked direction. Only for big flows. |
 | **remix** | One design built from clippings of several directions. `remix-manual` lets the prompter pick the clippings. `remix-auto` lets a `remixer` agent pick them. |
+| **variation** | One of 3 takes on a single direction. It keeps the direction's idea and changes one vary lane. `vary` builds them. |
+| **vary lane** | The one thing a variation changes: layout, component, shell, density, step order, or emphasis. |
 | **spine** | The shared base every segment uses: the page frame, step bar, repeated patterns, and sample data. Built first, by the picked direction's designer agent. |
 | **segment** | One stretch of a big flow, like Profile or Billing, built by its own designer agent. |
 | **stitch** | Joining all segments into one flow: placing them, linking them, and fixing the seams. Done by the picked direction's designer agent. |
@@ -310,6 +312,7 @@ Crit agents only read the canvases. They never write to them. Each canvas has on
 4. ⏸ Show the prompter every canvas link. Each canvas now has round 1 with crit notes, and the new round on its own page. For each direction, give the idea in one line and the top 2 crit fixes made. List the directions in letter order. **Never rank them or say which one you'd pick.** The pick is the prompter's, and a ranking would sway them. Ask what's next. Options:
    - Pick one direction.
    - Remix: combine clippings from several directions. Ask which way. **Manual:** the prompter picks the clippings with comments. Load `remix-manual`. **Auto:** an agent picks them. Load `remix-auto`.
+   - Vary one direction: 3 takes on the same idea, each changing one vary lane. Load `vary`.
    - Send one back for another pass (they say what to change).
      - **Small changes:** send the notes to that direction's original designer agent with `SendMessage`. If it can't be reached, start a new one as in step 2.
      - **A major rework:** start a **new** `designer` agent with clear notes, and `model` and `effort` from the designer settings. A fresh agent won't hold on to the old version. It makes a new canvas.
@@ -317,7 +320,7 @@ Crit agents only read the canvases. They never write to them. Each canvas has on
 
 Remind the prompter: canvases start private. They share them from the page's Share menu.
 
-Once the prompter picks a direction, or a remix is done: if this is a big flow, go to Stage 7. Otherwise go to Stage 8.
+Once the prompter picks a direction, or a remix or variation is done: if this is a big flow, go to Stage 7. Otherwise go to Stage 8.
 
 ## Stage 7: Build-out ⏸ (only for big flows)
 

@@ -25,8 +25,8 @@
 import { appendFileSync, existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const STAGES = ['Setup', 'Scout', 'Brief', 'Baseline', 'Directions', 'Design', 'Crit', 'Revise', 'Your pick', 'Remix', 'Build-out', 'Figma']
-const OPTIONAL = new Set(['Remix', 'Build-out'])
+const STAGES = ['Setup', 'Scout', 'Brief', 'Baseline', 'Directions', 'Design', 'Crit', 'Revise', 'Your pick', 'Remix', 'Vary', 'Build-out', 'Figma']
+const OPTIONAL = new Set(['Remix', 'Vary', 'Build-out'])
 const MARK = { start: '●', end: '✓', fail: '✗', skip: '–' }
 
 function die(msg) {

@@ -141,6 +141,19 @@ The captain says "Your job is the remix." You combine pieces of directions that 
 - Build only the screens the captain names, then stop.
 - Write `remix/canvas.md` as "When you finish" says. Add each screen's source: its direction, round, and file.
 
+## The variation job
+
+The captain says "Your job is a variation." You build one take on a direction that already exists. You don't design a new direction.
+
+- Read `<run folder>/variations/plan.md`. Find your vary lane.
+- Copy the host's newest round onto your canvas. Read it from the live canvas (`Artifact` `read` with the file's `path`), not local copies. This replaces "Starting from the baseline." Skip "Your change budget": a variation has none.
+- Keep the host's bet and screen list. The step order vary lane may reorder or group steps. No vary lane may add or drop a screen.
+- Change only your vary lane. Change something else only if your vary lane can't work without it. Say what and why in `variations/v<n>/canvas.md`.
+- Stay in your vary lane, but make a big change in it. A prompter should see how your variation differs from the host at a glance. Don't make a small tweak. Big means a bigger change in your vary lane, not a new idea. Test: would the prompter say this is the same idea as the host? If not, pull back.
+- Use the design system's real components. Look them up in the repo.
+- Put screens on a page named "Variation 1", with id `variation-1`. Fixes go on the next page.
+- Write `variations/v<n>/canvas.md` as "When you finish" says. Add your vary lane and the host round.
+
 ## Use the real design system
 
 - Install the design system the captain named: copy its tokens server-side and add its `designSystems` record to `canvas.json`, as the type's instructions say.
