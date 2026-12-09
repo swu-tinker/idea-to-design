@@ -160,6 +160,29 @@ At "Your pick," you can remix instead of picking one direction. A remix keeps on
 
 You can also remix weeks later, in a new session. It catches up from the run folder and tells you if the repo or design system changed since.
 
+## Varying a direction
+
+At "Your pick," you can also ask for variations. You like one direction and want to see 3 takes on it. Each take keeps the direction's idea and screens, and changes one **vary lane**.
+
+**Run it: `/idea-to-design:vary <run name>`**
+1. Name the direction. The captain uses its newest round. You can also name a remix canvas.
+2. The captain picks 3 different vary lanes and shows the plan. You approve them, swap one, or name your own.
+3. One designer agent per variation builds on its own new canvas, all at the same time. Each makes a big change in its lane and leaves the rest alone.
+4. You review the 3 canvases. The captain never ranks them. Pick one, fix one with CHANGE comments, or vary again on a pick.
+
+The vary lanes:
+
+| Vary lane | What changes |
+|---|---|
+| Layout | How the same content sits on the screen. |
+| Component | The design system part that does the main job. |
+| Shell | What holds the flow: modal, drawer, or page. |
+| Density | How much shows at once. |
+| Step order | The order or grouping of steps. |
+| Emphasis | What the screen leads with. |
+
+A designer agent changes one vary lane, never two. For more range, vary again on your pick with a second lane. Crit is skipped by default. You can ask for it on your pick.
+
 ## Where things are saved
 
 Each run gets a folder in your current project: `design-runs/<feature>/`.
@@ -176,10 +199,11 @@ It also holds `timings.md`, a time log for the run. When the run ends, the capta
 | `skills/remix-manual/SKILL.md` | The captain's steps for a remix where you pick the clippings with comments. |
 | `skills/remix-auto/SKILL.md` | The captain's steps for a remix where an agent picks the clippings. |
 | `skills/remix-shared/SKILL.md` | The start, build, and fix steps both remixes share. |
+| `skills/vary/SKILL.md` | The captain's steps for 3 variations of one direction, each changing one vary lane. |
 | `agents/remixer.md` | Reads every direction and plans the best remix. Read-only. |
 | `agents/scout.md` | Reads the repo, read-only, and writes `context.md`. |
 | `agents/baseline.md` | Rebuilds today's screens from the repo, and checks each one against a picture of the real product. |
-| `agents/designer.md` | Builds one direction on a canvas. One copy runs per direction. It also does the build-out and remix build jobs. |
+| `agents/designer.md` | Builds one direction on a canvas. One copy runs per direction. It also does the build-out, remix, and variation build jobs. |
 | `agents/crit-platform.md` | Checks design platform rules. |
 | `agents/crit-ux.md` | Checks UX and UI: flow, clarity, edge cases, layout, and hierarchy. |
 | `agents/crit-a11y.md` | Checks accessibility. |

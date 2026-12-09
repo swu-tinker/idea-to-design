@@ -52,6 +52,7 @@ A designer agent changes one vary lane, never two. For more range, run vary agai
 1. Make the 3 canvases one at a time, one `Artifact` call per message. Call `Artifact` with `quickstart` and `intent: "design"`. Then publish once with that `type_url`, a `title` like "<Feature> – <Direction> variation 1: <vary lane>", and `auto_open: "after_first_write"`. Save each link in `variations/v<n>/canvas.md`.
 2. Start one `designer` agent per variation, all in one message. Use `model` = `designer_model` and `effort` = `designer_effort` from `settings.md`. Tell each: "Your job is a variation." Give it:
    - The run folder, the plugin folder, and its canvas link.
+   - This page rule: "Name your first page 'Variation 1' on every canvas. Fixes go on 'Variation 2'."
    - The host canvas link.
    - Its vary lane, and this rule: "Copy the host's newest round onto your canvas. Keep its bet and its screen list. Change only your vary lane. Change something else only if your vary lane can't work without it, and say what and why in `canvas.md`. Stay in your vary lane, but make a big change in it. A prompter should see how your variation differs from the host at a glance. Don't make a small tweak. Big means a bigger change in your vary lane, not a new idea. Test: would the prompter say this is the same idea as the host? If not, pull back."
    - The design system line from `settings.md`, and `sample-data.md`.
