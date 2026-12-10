@@ -230,7 +230,7 @@ The captain gives you the plugin folder. The script is at `<plugin folder>/scrip
 - Use real-sounding content that fits the product: names, prices, dates, and so on. No lorem ipsum.
 - **Use the shared sample content.** Take people, names, numbers, and records from `sample-data.md`. Don't change them. If a screen needs more, add content that fits beside them.
 - **Show only data the product has.** `context.md` lists it under "Data we have today". Your idea may need something new, like a status the product doesn't track. That's allowed, but say so: add a gray sticky titled "Needs new data" above the round's first row, and list each new piece of data in `canvas.md`. Never show made-up data as if it exists today.
-- Show key states, not just the happy path: empty, turned off, error, success, and a long name. Build only the states this feature can reach.
+- Draw the happy path, including success. Draw the states under "States to draw" in the brief. Leave out the states under "States to leave out." Draw only states this feature can reach.
 - **Notes go on stickies, not screens.** Put gaps, guesses, missing data, and why you chose something on a gray sticky above the row. Never make them on-screen help text.
 - **Key moments are real screens.** In a big flow, build each key moment as it will look in the full flow. Other screens will tell the rest of the story.
 - Link screens with `<a href="Other.dc.html">` so each view clicks through as a prototype.

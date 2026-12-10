@@ -156,12 +156,13 @@ The file also lets a resumed run show where things stood.
 
 1. Tell the prompter in one line that you're reading the repo first.
 2. Start one `scout` agent with `model` and `effort` from the scout settings. Give it the repo path, the idea in a few lines, and the run folder. It runs in the background.
-3. ⏸ **While the scout reads, ask the early questions.** Don't sit idle. Read what you were given. If it's a file path, read the file. Then check it for these three things, which a repo can't answer:
+3. ⏸ **While the scout reads, ask the early questions.** Don't sit idle. Read what you were given. If it's a file path, read the file. Then check it for these four things, which a repo can't answer:
    - **Success:** how will we know it worked?
    - **Limits:** what must stay the same? Any business limits?
    - **Platform:** web, phone, or both?
+   - **States:** the happy path is always drawn. Which other states should we draw: processing, empty, error, or edge cases? Ask with multi-select.
 
-   Ask only about the ones the input leaves out, in one `AskUserQuestion` call. Offer good defaults as options. If the input answers all three, ask nothing and wait for the scout. Never ask here about views, screens, where the feature lives, or the design system. The scout may answer those.
+   Ask only about the ones the input leaves out, in one `AskUserQuestion` call. Offer good defaults as options. If the input answers all four, ask nothing and wait for the scout. Never ask here about views, screens, where the feature lives, or the design system. The scout may answer those.
 4. Add the answers to `decisions.md`, under "Early questions".
 5. When the scout finishes, read `context.md`. Use it in every stage after this one.
 
@@ -196,7 +197,7 @@ The file also lets a resumed run show where things stood.
      ```
      It prints one line. Keep it for Stage 3. `HIT` or `KEPT` means the styles are already in `<run folder>/render/ds/`. `NO-STYLES` means this system has none to load. `MISS` or `STALE` means a designer agent must download them.
 5. If anything is missing, ask the prompter. Include any design system question from step 3. Ask at most 5 questions across Stage 1 and this stage, in one `AskUserQuestion` call where you can. Offer good defaults as options.
-6. Write `brief.md` with these headings: Problem, Users and views, Where it lives, Screens in scope, Limits, Success, Platform and design system, Open questions.
+6. Write `brief.md` with these headings: Problem, Users and views, Where it lives, Screens in scope, States to draw, States to leave out, Limits, Success, Platform and design system, Open questions.
 7. ⏸ Show a 5-line summary of the brief and the run settings. Name the design system and say where it came from, like "<system name> (from the repo)." Also list the files the scout read, in one short line each, so the prompter can catch a wrong area. Ask: "Is this brief right?" Options: looks good / I'll edit it.
 
 ## Stage 3: Baseline and directions ⏸
@@ -238,11 +239,11 @@ For each direction, write:
 - **Each view:** for every view in the brief, what that view's end user does or sees, in 2–3 bullets.
 - **Where it fits:** which section of today's page it changes or joins.
 - **Bet:** what this direction believes about users.
-- **Screens:** the list of screens to build, grouped by view. Each processing, success, and error state is its own screen.
+- **Screens:** the list of screens to build, grouped by view. Draw the happy path, including success. Each state under "States to draw" in the brief is its own screen. Leave out the states under "States to leave out."
 
 **Big flows.** Count each direction's screens. If any direction has more than `split_at`, don't design every screen in every direction:
 
-1. Pick the 3–4 **key moments**: the screens where the directions really differ. For a team signup, that might be the welcome screen, the plan choice, inviting a teammate, and an expired invite link. Include at least one failure or edge case.
+1. Pick the 3–4 **key moments**: the screens where the directions really differ. For a team signup, that might be the welcome screen, the plan choice, inviting a teammate, and an expired invite link. If the brief draws error or edge cases, include at least one as a key moment.
 2. Add a "Key moments" list to the top of `directions.md`. Stages 4–6 build only these screens.
 3. Keep each direction's full screen list too. Stage 7 needs it.
 4. Write "Big flow: yes" in `decisions.md`.
